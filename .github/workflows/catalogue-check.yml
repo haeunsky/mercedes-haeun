@@ -1,0 +1,19 @@
+name: HAEUN AI catalogue readiness
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check catalogue input
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          files = list(Path('catalogues').glob('*.pdf'))
+          print(f'Catalogue PDFs available: {len(files)}')
+          if not files:
+              print('No catalogue PDFs in repository; input transfer is required.')
+          PY
